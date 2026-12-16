@@ -1,0 +1,89 @@
+<section class="hero">
+  <img
+    class="hero-foto"
+    src="assets/images/choir.jpeg"
+    alt="Coro de La Senda Antigua durante un servicio"
+    fetchpriority="high"
+  />
+  <div class="hero-velo" aria-hidden="true"></div>
+
+  <div class="hero-texto">
+    <span class="etiqueta">1976 — 2026</span>
+    <h1>50 años caminando en la senda antigua</h1>
+    <p class="cita">
+      «Paraos en los caminos, y mirad, y preguntad por las sendas antiguas…»
+      <span>Jeremías 6:16</span>
+    </p>
+  </div>
+
+  <button class="hero-flecha" type="button" aria-label="Ir a la reseña" (click)="irAResena()">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  </button>
+</section>
+
+<section class="resena" #resena>
+  <div class="resena-texto">
+    <span class="etiqueta">Quiénes somos</span>
+    <h2>Una familia que camina unida desde 1976</h2>
+    <!-- TODO: texto provisional, reemplazar por la reseña real. -->
+    <p>
+      La Senda Antigua nació como un pequeño grupo de oración en una casa y hoy es
+      una congregación que reúne a familias de todas las edades. Durante cinco
+      décadas hemos procurado mantenernos firmes en la Palabra, en la oración y en
+      el servicio a los demás.
+    </p>
+    <p>
+      Hoy contamos con ministerios para niños, jóvenes y familias, una escuela
+      bíblica, un coro, una radio y obras misioneras que llevan el evangelio más
+      allá de nuestras fronteras.
+    </p>
+  </div>
+
+  <!-- TODO: cifras provisionales. -->
+  <dl class="resena-cifras">
+    @for (cifra of cifras; track cifra.etiqueta) {
+      <div class="cifra">
+        <dt>{{ cifra.etiqueta }}</dt>
+        <dd>{{ cifra.valor }}</dd>
+      </div>
+    }
+  </dl>
+</section>
+
+<section class="historia">
+  <header class="historia-titulo">
+    <span class="etiqueta">Nuestra historia</span>
+    <h2>Medio siglo de fidelidad</h2>
+  </header>
+
+  <div class="timeline" #timeline>
+    <div class="riel" aria-hidden="true">
+      <div class="riel-relleno" [style.height.%]="progreso()"></div>
+    </div>
+
+    @for (hito of hitos; track hito.anio; let i = $index, impar = $odd) {
+      <article
+        class="paso"
+        #paso
+        [attr.data-indice]="i"
+        [class.invertido]="impar"
+        [class.visible]="estaVisible(i)"
+      >
+        <div class="paso-tarjeta">
+          <span class="anio">{{ hito.anio }}</span>
+          <h3>{{ hito.titulo }}</h3>
+          <p>{{ hito.texto }}</p>
+        </div>
+
+        <span class="punto" aria-hidden="true"></span>
+
+        <div class="paso-visual">
+          <span class="circulo" [class]="hito.tono"></span>
+          <img [src]="hito.imagen" [alt]="hito.titulo" loading="lazy" />
+        </div>
+      </article>
+    }
+  </div>
+</section>
